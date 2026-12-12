@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -7,11 +6,13 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 const measurementsRoute = require("./routes/measurements");
-const connectDB = require("./database");
+const { connectDB } = require("./database");
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// API Routes
 app.use("/api/measurements", measurementsRoute);
 
 // Health Check API
@@ -23,7 +24,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Connect to MongoDB and start server
+// Start Server
 const startServer = async () => {
     await connectDB();
 
